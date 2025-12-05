@@ -1,0 +1,63 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <set>
+using namespace std;
+
+int main() {
+    setlocale(0, "");
+    srand(time(0));
+
+    int choice;
+
+    while (true) {
+        cout << "[ Меню ]" << endl;
+        cout << "1. Начать игру" << endl;
+        cout << "2. Выйти" << endl;
+        cout << "Выберите пункт: ";
+        cin >> choice;
+
+        if (choice == 2) {
+            break;
+        }
+
+        if (choice != 1) {
+            cout << "Неверный выбор!" << endl;
+            continue;
+        }
+
+        set<int> secretNumbers;
+        while (secretNumbers.size() < 3) {
+            secretNumbers.insert(rand() % 10 + 1);
+        }
+
+        set<int> guessedNumbers;
+        int attempts = 5;
+
+        while (attempts > 0 && guessedNumbers.size() < 3) {
+            cout << "\n[ + ] Угаданных чисел: [ " << guessedNumbers.size() << " / 3 ]" << endl;
+            cout << "[ + ] Попыток: [ " << attempts << " ]" << endl;
+            cout << "\n[ > ] Угадать число: ";
+
+            int guess;
+            cin >> guess;
+
+            if (secretNumbers.count(guess) && !guessedNumbers.count(guess)) {
+                cout << "[ + ] Вы угадали число!" << endl;
+                guessedNumbers.insert(guess);
+            }
+            else {
+                cout << "[ - ] Вы не угадали число!" << endl;
+            }
+
+            attempts--;
+        }
+
+        cout << "\n[ Игра окончена ]" << endl;
+        cout << "Было загадано: ";
+        for (int num : secretNumbers) {
+            cout << num << " ";
+        }
+        cout << endl;
+        cout << "Вы угадали " << guessedNumbers.size() << " из 3 чисел" << endl;
+    }
